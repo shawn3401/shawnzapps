@@ -265,7 +265,7 @@ label.f{display:block;font-family:var(--mono);font-size:11px;letter-spacing:1px;
 const SUPABASE_URL = "https://yjurglvfzlboblestfdz.supabase.co";
 const SUPABASE_KEY = "sb_publishable_oGRMRv_8B4_ngkwpe10y5A_S91dOcfe";
 const HERE = location.origin + location.pathname;
-const VERSION = "2026-12-17 a";   // bump with sw.js CACHE on every release
+const VERSION = "2026-12-17 b";   // bump with sw.js CACHE on every release
 let GOOGLE_ENABLED = false;
 fetch(SUPABASE_URL + "/auth/v1/settings", { headers: { apikey: SUPABASE_KEY } }).then((r) => r.json()).then((d) => { GOOGLE_ENABLED = !!d?.external?.google; if (isOpen("#authDlg") && mode !== "reset") $("#googleWrap").hidden = !GOOGLE_ENABLED; }).catch(() => {});
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -317,7 +317,8 @@ const total = (it) => it.main + it.upstairs;
 const live = () => items.filter((i) => !i.retired);
 const counting = () => cnt && !cnt.finished_at;
 const isChecked = (it, fl = floor) => { const c = it[FLOORS[fl].ck]; return !!(counting() && c && new Date(c) >= new Date(cnt.started_at)); };
-const shelf = (fl = floor) => live().sort((a, b) => (a[FLOORS[fl].pos] ?? 9999) - (b[FLOORS[fl].pos] ?? 9999) || a.color.localeCompare(b.color));
+// One shelf order for everything (Dec 17, 2026): main_pos. up_pos is kept equal to it.
+const shelf = () => live().sort((a, b) => (a.main_pos ?? 9999) - (b.main_pos ?? 9999) || a.color.localeCompare(b.color));
 
 const MAT_RANK = { PLA: 0, PETG: 1, ABS: 2, ASA: 3, TPU: 4 };
 function groupKey(it){ return [it.material, it.subtype].filter(Boolean).join(" "); }
@@ -350,8 +351,7 @@ function bindShelf(){
   new Sortable($("#shelf"), { handle: ".grip", animation: 150, forceFallback: true, fallbackTolerance: 3, ghostClass: "ghost", chosenClass: "chosen", scrollSensitivity: 90, scrollSpeed: 14,
     onEnd: () => {
       // Keep each drop in memory right away, so a redraw before Done doesn't undo it.
-      const pos = FLOORS[floor].pos;
-      document.querySelectorAll("#shelf .row").forEach((r, i) => { const it = byId(r.dataset.id); if (it) it[pos] = i + 1; r.querySelector(".pos").textContent = i + 1; });
+      document.querySelectorAll("#shelf .row").forEach((r, i) => { const it = byId(r.dataset.id); if (it){ it.main_pos = it.up_pos = i + 1; } r.querySelector(".pos").textContent = i + 1; });
     } });
 }
 let arrangeBefore = null;
@@ -387,11 +387,9 @@ function countView(){
     h += `<div class="prog"><div class="top"><div class="t"><div class="big">Ready to count?</div><div class="meta">${cnt ? "LAST COUNT " + fmtDay(cnt.finished_at).toUpperCase() : "NO COUNTS YET"}</div></div>
       <button class="btn small primary" data-act="start">Start a count</button></div></div>`;
   }
-  h += `<div class="shelfhd"><span class="kicker">${arranging ? "Drag to match your shelf" : F.name + " shelf"}</span>${arranging
-    ? `<button class="btn small primary" data-act="arrangeDone">Done</button>`
-    : `<button class="btn small" data-act="arrange">Arrange</button>`}</div>`;
-  h += `<div id="shelf">${L.map((it, i) => arranging ? arrangeRow(it, i) : countRow(it)).join("")}</div>`;
-  if (counting() && !arranging){
+  h += `<div class="shelfhd"><span class="kicker">${F.name} shelf</span></div>`;
+  h += `<div>${L.map(countRow).join("")}</div>`;
+  if (counting()){
     const d = done(floor), od = done(other);
     h += `<div class="acts" style="margin:22px 0">`;
     if (od < L.length) h += `<button class="btn ${d === L.length ? "primary" : ""}" data-act="floor" data-v="${other}">${FLOORS[other].name} next</button>`;
@@ -444,11 +442,14 @@ function listView(){
   const L = live(), R = items.filter((i) => i.retired);
   let h = `<div class="h1">Filaments</div><p class="sub">${L.length} colors, ${L.reduce((s, i) => s + total(i), 0)} spools on hand. Tap one to edit it or change how fast you go through it.</p>
   <div class="acts"><button class="btn primary block" data-act="add">Add filament</button></div>`;
-  for (const [k, list] of grouped(L)){
-    h += `<div class="grp"><span class="kicker">${esc(k)}</span><span class="n">${list.length}</span></div>`;
-    for (const it of list) h += `<button class="frow" data-act="edit" data-id="${it.id}">${swatch(it)}<div class="nm"><div class="c">${esc(it.color)}</div><div class="tags"><span class="code">${[it.code && esc(it.code), it.main + " MAIN", it.upstairs + " UP"].filter(Boolean).join(" · ")}</span>${it.speed !== "normal" ? `<span class="tag sp">${SPEEDS[it.speed].name.toUpperCase()}</span>` : ""}</div></div><span class="chev">›</span></button>`;
+  h += `<div class="shelfhd"><span class="kicker">${arranging ? "Drag to match your shelf" : "Shelf order"}</span>${arranging
+    ? `<button class="btn small primary" data-act="arrangeDone">Done</button>`
+    : `<button class="btn small" data-act="arrange">Arrange</button>`}</div>`;
+  if (arranging) h += `<div id="shelf">${shelf().map(arrangeRow).join("")}</div>`;
+  else {
+    for (const it of shelf()) h += `<button class="frow" data-act="edit" data-id="${it.id}">${swatch(it)}<div class="nm"><div class="c">${esc(it.color)}</div><div class="tags"><span class="code">${[esc(groupKey(it)), it.code && esc(it.code), it.main + " MAIN", it.upstairs + " UP"].filter(Boolean).join(" · ")}</span>${it.speed !== "normal" ? `<span class="tag sp">${SPEEDS[it.speed].name.toUpperCase()}</span>` : ""}</div></div><span class="chev">›</span></button>`;
   }
-  if (R.length){
+  if (R.length && !arranging){
     h += `<div class="grp" style="margin-top:30px"><span class="kicker" style="color:var(--dim)">Retired</span><span class="n">${R.length}</span></div>`;
     for (const it of R) h += `<div class="frow ret">${swatch(it)}<div class="nm"><div class="c">${esc(it.color)}</div><div class="tags"><span class="code">${esc(groupKey(it))}</span></div></div><button class="btn small" data-act="unretire" data-id="${it.id}">Bring back</button></div>`;
   }
@@ -507,7 +508,6 @@ const ACTS = {
     else save(it, { [ck]: new Date().toISOString() }, { kind: "count" });
   },
   floor({ v }){
-    if (arranging) ACTS.arrangeDone();
     floor = v; try { localStorage.setItem("fil.floor", v); } catch {}
     render(); window.scrollTo({ top: 0 });
   },
@@ -516,19 +516,20 @@ const ACTS = {
       try { await loadScript("https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"); }
       catch { toast("Couldn't load the arranging tool. Check your connection."); return; }
     }
-    arrangeBefore = items.map((i) => [i, i[FLOORS[floor].pos]]);
+    arrangeBefore = items.map((i) => [i, i.main_pos, i.up_pos]);
     arranging = true; render();
   },
   async arrangeDone(){
-    const ids = [...document.querySelectorAll("#shelf .row")].map((r) => r.dataset.id), pos = FLOORS[floor].pos;
+    const ids = [...document.querySelectorAll("#shelf .row")].map((r) => r.dataset.id);
     arranging = false;
-    const before = arrangeBefore || items.map((i) => [i, i[pos]]);
+    const before = arrangeBefore || items.map((i) => [i, i.main_pos, i.up_pos]);
     arrangeBefore = null;
-    ids.forEach((id, n) => { const it = byId(id); if (it) it[pos] = n + 1; });
+    ids.forEach((id, n) => { const it = byId(id); if (it){ it.main_pos = it.up_pos = n + 1; } });
     render();
-    const { error } = await sb.rpc("filament_set_order", { p_ids: ids, p_floor: floor });
-    if (error){ before.forEach(([i, v]) => { i[pos] = v; }); render(); toast("Couldn't save the new order. Try again."); }
-    else toast(`${FLOORS[floor].name} order saved.`);
+    // Same order on both floors.
+    const res = await Promise.all(["main", "up"].map((fl) => sb.rpc("filament_set_order", { p_ids: ids, p_floor: fl })));
+    if (res.some((r) => r.error)){ before.forEach(([i, m, u]) => { i.main_pos = m; i.up_pos = u; }); render(); toast("Couldn't save the new order. Try again."); }
+    else toast("Shelf order saved.");
   },
   step({ id, f, d }){
     const it = byId(id), v = Math.max(0, it[f] + Number(d));
@@ -593,6 +594,7 @@ document.addEventListener("click", (e) => {
   if (b && ACTS[b.dataset.act]){ e.preventDefault(); ACTS[b.dataset.act](b.dataset, b); }
 });
 function setTab(t){
+  if (arranging && t !== "list") ACTS.arrangeDone();
   tab = t; try { localStorage.setItem("fil.tab", t); } catch {}
   render(); window.scrollTo({ top: 0 });
 }
