@@ -265,7 +265,7 @@ label.f{display:block;font-family:var(--mono);font-size:11px;letter-spacing:1px;
 const SUPABASE_URL = "https://yjurglvfzlboblestfdz.supabase.co";
 const SUPABASE_KEY = "sb_publishable_oGRMRv_8B4_ngkwpe10y5A_S91dOcfe";
 const HERE = location.origin + location.pathname;
-const VERSION = "2026-11-20 c";   // bump with sw.js CACHE on every release
+const VERSION = "2026-12-17 a";   // bump with sw.js CACHE on every release
 let GOOGLE_ENABLED = false;
 fetch(SUPABASE_URL + "/auth/v1/settings", { headers: { apikey: SUPABASE_KEY } }).then((r) => r.json()).then((d) => { GOOGLE_ENABLED = !!d?.external?.google; if (isOpen("#authDlg") && mode !== "reset") $("#googleWrap").hidden = !GOOGLE_ENABLED; }).catch(() => {});
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -341,7 +341,20 @@ function render(){
   if (!loaded){ $("#main").innerHTML = `<div class="loading">Loading your filament…</div>`; return; }
   if (!items.length){ $("#main").innerHTML = noneYet(); return; }
   $("#main").innerHTML = tab === "order" ? orderView() : tab === "list" ? listView() : countView();
+  if (arranging && $("#shelf")) bindShelf();
 }
+// The drag list has to be hooked up again every time the shelf is redrawn (a sign-in refresh
+// when the app comes to the front redraws it), or the grips stop responding.
+function bindShelf(){
+  if (!window.Sortable) return;
+  new Sortable($("#shelf"), { handle: ".grip", animation: 150, forceFallback: true, fallbackTolerance: 3, ghostClass: "ghost", chosenClass: "chosen", scrollSensitivity: 90, scrollSpeed: 14,
+    onEnd: () => {
+      // Keep each drop in memory right away, so a redraw before Done doesn't undo it.
+      const pos = FLOORS[floor].pos;
+      document.querySelectorAll("#shelf .row").forEach((r, i) => { const it = byId(r.dataset.id); if (it) it[pos] = i + 1; r.querySelector(".pos").textContent = i + 1; });
+    } });
+}
+let arrangeBefore = null;
 
 function signedOut(){
   return `<div class="h1" style="margin-top:28px">Your spools, counted.</div>
@@ -503,14 +516,14 @@ const ACTS = {
       try { await loadScript("https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"); }
       catch { toast("Couldn't load the arranging tool. Check your connection."); return; }
     }
+    arrangeBefore = items.map((i) => [i, i[FLOORS[floor].pos]]);
     arranging = true; render();
-    new Sortable($("#shelf"), { handle: ".grip", animation: 150, forceFallback: true, fallbackTolerance: 3, ghostClass: "ghost", chosenClass: "chosen", scrollSensitivity: 90, scrollSpeed: 14,
-      onEnd: () => document.querySelectorAll("#shelf .pos").forEach((e, i) => { e.textContent = i + 1; }) });
   },
   async arrangeDone(){
     const ids = [...document.querySelectorAll("#shelf .row")].map((r) => r.dataset.id), pos = FLOORS[floor].pos;
     arranging = false;
-    const before = items.map((i) => [i, i[pos]]);
+    const before = arrangeBefore || items.map((i) => [i, i[pos]]);
+    arrangeBefore = null;
     ids.forEach((id, n) => { const it = byId(id); if (it) it[pos] = n + 1; });
     render();
     const { error } = await sb.rpc("filament_set_order", { p_ids: ids, p_floor: floor });
