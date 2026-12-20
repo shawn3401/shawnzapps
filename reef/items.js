@@ -257,14 +257,14 @@ window.REEF_ITEMS = [
   },
   {
     "id": "I18",
-    "name": "Neptune Fluid Monitoring Module (FMM), 2 units",
+    "name": "Neptune Fluid Monitoring Module (FMM)",
     "category": "Apex & Controllers",
-    "qty": 2,
-    "price": 180,
-    "retail": 336,
+    "qty": 1,
+    "price": 90,
+    "retail": 168,
     "condition": "Used",
     "shipping": "Local Pickup or Shipping",
-    "notes": "Two Neptune FMM modules. One FMM is packed with the ATK kit; the other is a standalone FMM. No LDK leak probes. Shown in the group photo of the Neptune modules.",
+    "notes": "One standalone Neptune FMM module. No LDK leak probes. The group photo shows two FMMs; this listing is for one, and the other goes with the ATK kit.",
     "photos": [
       "images/I18-1.jpg"
     ],
