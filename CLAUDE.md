@@ -226,7 +226,7 @@ shawnzapps.com/reef/, a static catalog of Shawn's reef tank equipment for sale, 
 - Mark an item sold: set `"sold": true` on it in `items.js`. The card dims, moves to the bottom, and leaves the count and asking total. Prices and notes are edited there too.
 - Every card shows an item number taken from its id (`I11` is #11, there is no #8). Shawn refers to items by it. It is searchable and goes in the copied message, so never renumber.
 - Split photos (Shawn, Dec 19, 2026: some items, not all): `"split": true` on an item shows its first two photos side by side on the card. On now: #3, #7, #10, #13, #15, #16, Claude's picks.
-- "Inquire on Facebook" only copies a message to paste into Messenger; nothing is sent.
+- "Message Shawn" opens `m.me/shawn.anderson.984` (Shawn's personal profile, his choice) with the message in `?text=`. Meta documents `text` only for Pages, so the button also copies the message as a backup.
 - Changed from the zip: em dashes removed, the Facebook share image uses a full address, and the Apex Pro (I02) lost its first photo because it showed the back of the Trident.
 - Maxspect Gyre (I27): missing two dry-side magnets. Shawn has not decided between ordering replacements and lowering the price about $60.
 

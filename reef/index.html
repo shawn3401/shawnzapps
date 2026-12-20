@@ -74,7 +74,7 @@
   .notes{margin:0;font-size:.92rem;color:#334155}
   .caption{font-size:.84rem;color:var(--amber);font-weight:600}
   .actions{margin-top:auto;padding-top:6px}
-  .btn{display:block;width:100%;border:0;border-radius:10px;padding:11px 14px;background:var(--teal);color:#fff;font-weight:700;font-size:.96rem;cursor:pointer}
+  .btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:11px 14px;background:var(--teal);color:#fff;font-weight:700;font-size:.96rem;cursor:pointer}
   .btn:hover{background:var(--teal-dark)}
   .btn:active{transform:scale(.99)}
   .card.sold{opacity:.62;filter:grayscale(.55)}
@@ -173,6 +173,11 @@
   // Item number shown to buyers: "I11" becomes "#11".
   function num(it) { return "#" + String(it.id).replace(/^I0*/, ""); }
 
+  // Opens a chat with Shawn. Facebook only promises the filled-in text for
+  // Pages, so inquire() also copies the message as a backup.
+  var MESSENGER = "https://m.me/shawn.anderson.984";
+  function message(it) { return "Hi Shawn, is item " + num(it) + ", " + it.name + " (" + money(it.price) + "), still available?"; }
+
   function card(it) {
     var el = document.createElement("article");
     el.className = "card" + (it.sold ? " sold" : "");
@@ -206,7 +211,7 @@
         '<div class="tags"><span class="tag">' + esc(it.condition) + '</span>' + shipHtml + qtyHtml + '</div>' +
         (it.caption ? '<div class="caption">' + esc(it.caption) + '</div>' : '') +
         '<p class="notes">' + esc(it.notes) + '</p>' +
-        '<div class="actions"><button class="btn" type="button" data-inquire="' + esc(it.id) + '">' + (it.sold ? "Sold, ask about similar gear" : "Inquire on Facebook") + '</button></div>' +
+        '<div class="actions"><a class="btn" target="_blank" rel="noopener" href="' + esc(MESSENGER + "?text=" + encodeURIComponent(message(it))) + '" data-inquire="' + esc(it.id) + '">' + (it.sold ? "Sold, ask about similar gear" : "Message Shawn") + '</a></div>' +
       '</div>';
     return el;
   }
@@ -259,16 +264,13 @@
     document.body.removeChild(ta);
     return ok;
   }
+  // The link itself opens Messenger; this only copies the message.
   function inquire(it) {
-    var msg = 'Hi Shawn, is item ' + num(it) + ', ' + it.name + ' (' + money(it.price) + '), still available?';
-    var done = function () { toast("Copied! Paste into Facebook Messenger to message Shawn."); };
-    var fail = function () {
-      if (fallbackCopy(msg)) done();
-      else window.prompt("Copy this message and paste it into Facebook Messenger:", msg);
-    };
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(msg).then(done, function () { if (fallbackCopy(msg)) done(); else fail(); });
-    } else { fail(); }
+    var msg = message(it);
+    var done = function () { toast("Opening Messenger. If the message box is empty, just paste."); };
+    var fail = function () { if (fallbackCopy(msg)) done(); else toast("Opening Messenger. Mention item " + num(it) + "."); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(msg).then(done, fail);
+    else fail();
   }
 
   // ---- Lightbox ----
