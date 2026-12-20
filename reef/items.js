@@ -1,6 +1,7 @@
 // Reef Tank Equipment Sale, item data for shawnzapps.com/reef
 // To mark an item sold, change its "sold": false to "sold": true.
 // "price" is the asking price for the whole listing (for the quantity shown).
+// "split": true shows the first two photos side by side on the card.
 window.REEF_ITEMS = [
   {
     "id": "I01",
@@ -49,6 +50,7 @@ window.REEF_ITEMS = [
       "images/I03-1.jpg",
       "images/I03-2.jpg"
     ],
+    "split": true,
     "sold": false
   },
   {
@@ -113,6 +115,7 @@ window.REEF_ITEMS = [
       "images/I07-1.jpg",
       "images/I07-2.jpg"
     ],
+    "split": true,
     "sold": false
   },
   {
@@ -144,6 +147,7 @@ window.REEF_ITEMS = [
       "images/I10-1.jpg",
       "images/I10-2.jpg"
     ],
+    "split": true,
     "sold": false
   },
   {
@@ -191,6 +195,7 @@ window.REEF_ITEMS = [
       "images/I13-1.jpg",
       "images/I13-2.jpg"
     ],
+    "split": true,
     "sold": false
   },
   {
@@ -223,6 +228,7 @@ window.REEF_ITEMS = [
       "images/I15-1.jpg",
       "images/I15-2.jpg"
     ],
+    "split": true,
     "sold": false
   },
   {
@@ -239,6 +245,7 @@ window.REEF_ITEMS = [
       "images/I16-1.jpg",
       "images/I16-2.jpg"
     ],
+    "split": true,
     "sold": false
   },
   {

@@ -52,6 +52,13 @@
   .photo .zoom{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.9);color:var(--navy);font-size:.75rem;padding:3px 8px;border-radius:999px}
   .noPhoto{display:flex;align-items:center;justify-content:center;height:100%;color:#64748b;font-size:.95rem;background:repeating-linear-gradient(45deg,#eef2f4,#eef2f4 12px,#e7ecef 12px,#e7ecef 24px)}
   .photo.static{cursor:default}
+  .photo.split{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#fff;cursor:default}
+  .tile{position:relative;display:block;min-width:0;min-height:0;border:0;padding:0;background:#d5d5d1;overflow:hidden;cursor:zoom-in}
+  .tile img{position:absolute;inset:0}
+  .tile .fill{filter:blur(14px);transform:scale(1.25)}
+  .tile.wide img:not(.fill){object-fit:contain}
+  .photo .count{pointer-events:none}
+  .photo .num{position:absolute;left:8px;top:8px;z-index:1;background:rgba(11,42,58,.88);color:#fff;font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px;pointer-events:none}
   .body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:9px;flex:1}
   .cat{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--teal-dark);font-weight:700}
   .title{margin:0;font-size:1.06rem;line-height:1.3;color:var(--navy)}
@@ -71,7 +78,7 @@
   .btn:hover{background:var(--teal-dark)}
   .btn:active{transform:scale(.99)}
   .card.sold{opacity:.62;filter:grayscale(.55)}
-  .card.sold .photo::after{content:"SOLD";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.45);color:#fff;font-size:2.2rem;font-weight:900;letter-spacing:.15em}
+  .card.sold .photo::after{content:"SOLD";pointer-events:none;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.45);color:#fff;font-size:2.2rem;font-weight:900;letter-spacing:.15em}
   .card.sold .btn{background:var(--sold)}
   .empty{text-align:center;color:var(--slate);padding:40px 10px}
   footer{padding:22px 18px 34px;text-align:center;color:var(--slate);font-size:.88rem}
@@ -163,19 +170,30 @@
     pills.appendChild(b);
   });
 
+  // Item number shown to buyers: "I11" becomes "#11".
+  function num(it) { return "#" + String(it.id).replace(/^I0*/, ""); }
+
   function card(it) {
     var el = document.createElement("article");
     el.className = "card" + (it.sold ? " sold" : "");
     el.id = it.id;
     var photos = it.photos || [];
     var photoHtml;
-    if (photos.length) {
-      photoHtml = '<button class="photo" type="button" data-open="' + esc(it.id) + '" aria-label="View photos of ' + esc(it.name) + '">' +
+    var numHtml = '<span class="num">' + esc(num(it)) + '</span>';
+    // "split": true in items.js shows the first two photos side by side.
+    if (it.split && photos.length > 1) {
+      photoHtml = '<div class="photo split">' + numHtml + photos.slice(0, 2).map(function (p, i) {
+        return '<button class="tile" type="button" data-open="' + esc(it.id) + '" data-idx="' + i + '" aria-label="View photo ' + (i + 1) + ' of ' + esc(it.name) + '">' +
+          '<img class="fill" src="./' + esc(p) + '" alt="" aria-hidden="true" loading="lazy" decoding="async">' +
+          '<img src="./' + esc(p) + '" alt="' + esc(it.name) + ', photo ' + (i + 1) + '" loading="lazy" decoding="async"></button>';
+      }).join("") + (photos.length > 2 ? '<span class="count">' + photos.length + ' photos</span>' : '') + '</div>';
+    } else if (photos.length) {
+      photoHtml = '<button class="photo" type="button" data-open="' + esc(it.id) + '" aria-label="View photos of ' + esc(it.name) + '">' + numHtml +
         '<img src="./' + esc(photos[0]) + '" alt="' + esc(it.name) + '" loading="lazy" decoding="async">' +
         (photos.length > 1 ? '<span class="count">1 / ' + photos.length + ' photos</span>' : '<span class="zoom">Tap to enlarge</span>') +
         '</button>';
     } else {
-      photoHtml = '<div class="photo static"><div class="noPhoto">Photo coming soon</div></div>';
+      photoHtml = '<div class="photo static">' + numHtml + '<div class="noPhoto">Photo coming soon</div></div>';
     }
     var qtyHtml = it.qty > 1 ? '<span class="tag qty">Qty ' + it.qty + ' · price is for all ' + it.qty + '</span>' : '';
     var shipHtml = it.shipping === "Local Only" ? '<span class="tag local">Local Only</span>' : '<span class="tag ship">Local Pickup or Shipping</span>';
@@ -199,7 +217,7 @@
       if (state.hideSold && it.sold) return false;
       if (state.cat !== "All" && it.category !== state.cat) return false;
       if (q) {
-        var hay = (it.name + " " + it.category + " " + it.notes + " " + it.condition).toLowerCase();
+        var hay = (num(it) + " " + it.name + " " + it.category + " " + it.notes + " " + it.condition).toLowerCase();
         if (hay.indexOf(q) === -1) return false;
       }
       return true;
@@ -242,7 +260,7 @@
     return ok;
   }
   function inquire(it) {
-    var msg = 'Hi Shawn, is the ' + it.name + ' (' + money(it.price) + ') still available?';
+    var msg = 'Hi Shawn, is item ' + num(it) + ', ' + it.name + ' (' + money(it.price) + '), still available?';
     var done = function () { toast("Copied! Paste into Facebook Messenger to message Shawn."); };
     var fail = function () {
       if (fallbackCopy(msg)) done();
@@ -262,25 +280,30 @@
     var p = lbItem.photos;
     lbImg.src = "./" + p[lbIdx];
     lbImg.alt = lbItem.name + ", photo " + (lbIdx + 1);
-    lbTitle.textContent = lbItem.name;
+    lbTitle.textContent = num(lbItem) + "  " + lbItem.name;
     lbCount.textContent = (lbIdx + 1) + " / " + p.length + (p.length > 1 ? "  ·  swipe or use arrows" : "");
     lbPrev.hidden = lbNext.hidden = p.length < 2;
     // Preload neighbors
     if (p.length > 1) { [1, -1].forEach(function (d) { var im = new Image(); im.src = "./" + p[(lbIdx + d + p.length) % p.length]; }); }
   }
-  function lbOpen(it) {
+  function lbOpen(it, idx) {
     if (!it || !it.photos || !it.photos.length) return;
-    lbItem = it; lbIdx = 0; lastFocus = document.activeElement;
+    lbItem = it; lbIdx = idx || 0; lastFocus = document.activeElement;
     lbShow(); lb.classList.add("open"); document.body.style.overflow = "hidden";
     document.getElementById("lbClose").focus();
   }
   function lbClose() { lb.classList.remove("open"); document.body.style.overflow = ""; lbImg.removeAttribute("src"); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
   function lbStep(d) { if (!lbItem) return; var n = lbItem.photos.length; lbIdx = (lbIdx + d + n) % n; lbShow(); }
 
+  // In a split, sideways photos are shown whole instead of cropped.
+  grid.addEventListener("load", function (e) {
+    var im = e.target, t = im.closest && im.closest(".tile");
+    if (t && im.naturalWidth > im.naturalHeight) t.classList.add("wide");
+  }, true);
   grid.addEventListener("click", function (e) {
     var t = e.target.closest ? e.target.closest("[data-open],[data-inquire]") : null;
     if (!t) return;
-    if (t.hasAttribute("data-open")) lbOpen(findItem(t.getAttribute("data-open")));
+    if (t.hasAttribute("data-open")) lbOpen(findItem(t.getAttribute("data-open")), Number(t.getAttribute("data-idx")) || 0);
     else inquire(findItem(t.getAttribute("data-inquire")));
   });
   document.getElementById("lbClose").addEventListener("click", lbClose);
