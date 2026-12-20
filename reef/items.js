@@ -14,9 +14,9 @@ window.REEF_ITEMS = [
     "shipping": "Local Pickup or Shipping",
     "notes": "Three AI Hydra 64HD lights in black, all working with every LED and fan confirmed. All 3 power supplies included. No hanging bars or mounts. Price is for all 3.",
     "photos": [
-      "images/I01-1.jpg",
-      "images/I01-2.jpg",
-      "images/I01-3.jpg"
+      "images/01-1.jpg",
+      "images/01-2.jpg",
+      "images/01-3.jpg"
     ],
     "sold": false
   },
@@ -31,8 +31,8 @@ window.REEF_ITEMS = [
     "shipping": "Local Pickup or Shipping",
     "notes": "Neptune A3 Apex Pro base unit, clean and confirmed working. Orange wall-mount bracket is on the unit. Pairs with the Breakout Box (listed separately). Great bundle with the EB832s and modules.",
     "photos": [
-      "images/I02-2.jpg",
-      "images/I02-3.jpg"
+      "images/02-1.jpg",
+      "images/02-2.jpg"
     ],
     "sold": false
   },
@@ -45,14 +45,14 @@ window.REEF_ITEMS = [
     "retail": 325,
     "condition": "Used · Confirmed working",
     "shipping": "Local Pickup or Shipping",
-    "notes": "One Neptune EB832 Energy Bar, confirmed working. Minor scuff on the case. A second one is available (#28).",
+    "notes": "One Neptune EB832 Energy Bar, confirmed working. Minor scuff on the case. A second one is available (#4).",
     "photos": [
-      "images/I03-1.jpg"
+      "images/03-1.jpg"
     ],
     "sold": false
   },
   {
-    "id": "I28",
+    "id": "I04",
     "name": "Neptune Energy Bar 832 (EB832)",
     "category": "Apex & Controllers",
     "qty": 1,
@@ -62,12 +62,12 @@ window.REEF_ITEMS = [
     "shipping": "Local Pickup or Shipping",
     "notes": "One Neptune EB832 Energy Bar, confirmed working. Small pen mark on the top corner of the case. A second one is available (#3).",
     "photos": [
-      "images/I28-1.jpg"
+      "images/04-1.jpg"
     ],
     "sold": false
   },
   {
-    "id": "I04",
+    "id": "I05",
     "name": "Neptune Trident (Alk / Ca / Mg Analyzer) with 4 months of reagents",
     "category": "Apex & Controllers",
     "qty": 1,
@@ -76,13 +76,13 @@ window.REEF_ITEMS = [
     "shipping": "Local Pickup or Shipping",
     "notes": "Original Neptune Trident for alkalinity, calcium and magnesium testing. Factory refurbished last year and works great. Includes about 4 months of unopened reagents (use by JUL/27) and the 1LINK cable. The bottles already in the Trident's drawer are mostly empty.",
     "photos": [
-      "images/I04-1.jpg",
-      "images/I05-1.jpg",
-      "images/I04-2.jpg",
-      "images/I04-3.jpg",
-      "images/I04-4.jpg",
-      "images/I04-5.jpg",
-      "images/I05-2.jpg"
+      "images/05-1.jpg",
+      "images/05-2.jpg",
+      "images/05-3.jpg",
+      "images/05-4.jpg",
+      "images/05-5.jpg",
+      "images/05-6.jpg",
+      "images/05-7.jpg"
     ],
     "split": true,
     "sold": false
@@ -98,7 +98,7 @@ window.REEF_ITEMS = [
     "shipping": "Local Pickup or Shipping",
     "notes": "Two Neptune DOS dual dosing pumps, both confirmed working. Price is for both units.",
     "photos": [
-      "images/I06-1.jpg"
+      "images/06-1.jpg"
     ],
     "sold": false
   },
@@ -113,14 +113,14 @@ window.REEF_ITEMS = [
     "shipping": "Local Pickup or Shipping",
     "notes": "Red Sea ReefMat 1200, complete with power supply and smart drive unit. Comes with the original box (box is worn/dusty).",
     "photos": [
-      "images/I07-1.jpg",
-      "images/I07-2.jpg"
+      "images/07-1.jpg",
+      "images/07-2.jpg"
     ],
     "split": true,
     "sold": false
   },
   {
-    "id": "I09",
+    "id": "I08",
     "name": "Red Sea Reefer Protein Skimmer RSK 600",
     "category": "Filtration & Skimmer",
     "qty": 1,
@@ -130,12 +130,12 @@ window.REEF_ITEMS = [
     "shipping": "Local Pickup or Shipping",
     "notes": "Red Sea RSK 600 skimmer, confirmed working. Some residue inside the cone. Bulky acrylic, so local pickup is preferred.",
     "photos": [
-      "images/I09-1.jpg"
+      "images/08-1.jpg"
     ],
     "sold": false
   },
   {
-    "id": "I10",
+    "id": "I09",
     "name": "Neptune COR-20 Pump + Backup Pump Pair (with controller)",
     "category": "Pumps & Flow",
     "qty": 2,
@@ -145,14 +145,14 @@ window.REEF_ITEMS = [
     "shipping": "Local Pickup or Shipping",
     "notes": "Two working Neptune COR-20 pumps plus 1 COR controller. PVC fitting on the outlet. Sold together as a pump + backup pump pair.",
     "photos": [
-      "images/I10-1.jpg",
-      "images/I10-2.jpg"
+      "images/09-1.jpg",
+      "images/09-2.jpg"
     ],
     "split": true,
     "sold": false
   },
   {
-    "id": "I11",
+    "id": "I10",
     "name": "EcoTech VorTech MP40mQD (Mobius QuietDrive), 2 pumps",
     "category": "Pumps & Flow",
     "qty": 2,
@@ -162,12 +162,12 @@ window.REEF_ITEMS = [
     "shipping": "Local Pickup or Shipping",
     "notes": "Two EcoTech VorTech MP40mQD pumps, Mobius/QuietDrive ready, both confirmed working. Each comes with its QuietDrive driver and power brick. Price is for the pair.",
     "photos": [
-      "images/I11-1.jpg"
+      "images/10-1.jpg"
     ],
     "sold": false
   },
   {
-    "id": "I12",
+    "id": "I11",
     "name": "AI Nero 3 Powerheads, 2 pumps",
     "category": "Pumps & Flow",
     "qty": 2,
@@ -177,13 +177,13 @@ window.REEF_ITEMS = [
     "shipping": "Local Pickup or Shipping",
     "notes": "Two AI Nero 3 powerheads, both confirmed working. Includes 2 inline controllers, 2 power adapters and magnetic mounts. Price is for the pair.",
     "photos": [
-      "images/I12-1.jpg",
-      "images/I12-2.jpg"
+      "images/11-1.jpg",
+      "images/11-2.jpg"
     ],
     "sold": false
   },
   {
-    "id": "I13",
+    "id": "I12",
     "name": "Neptune GRO Refugium LED with Gooseneck Mount",
     "category": "Lighting",
     "qty": 1,
@@ -193,14 +193,14 @@ window.REEF_ITEMS = [
     "shipping": "Local Pickup or Shipping",
     "notes": "Neptune GRO refugium light with gooseneck mount. Works great and was used for years. Disclosure: the plastic tip is busted off the power cord (see second photo). Priced accordingly.",
     "photos": [
-      "images/I13-1.jpg",
-      "images/I13-2.jpg"
+      "images/12-1.jpg",
+      "images/12-2.jpg"
     ],
     "split": true,
     "sold": false
   },
   {
-    "id": "I14",
+    "id": "I13",
     "name": "Neptune AFS Automatic Feeding System",
     "category": "Apex & Controllers",
     "qty": 1,
@@ -210,13 +210,13 @@ window.REEF_ITEMS = [
     "shipping": "Local Pickup or Shipping",
     "notes": "Neptune AFS automatic feeder, confirmed working. Some food residue in the drum.",
     "photos": [
-      "images/I14-1.jpg",
-      "images/I14-2.jpg"
+      "images/13-1.jpg",
+      "images/13-2.jpg"
     ],
     "sold": false
   },
   {
-    "id": "I15",
+    "id": "I14",
     "name": "Neptune ATK Automatic Top-Off Kit (with box)",
     "category": "Apex & Controllers",
     "qty": 1,
@@ -226,14 +226,14 @@ window.REEF_ITEMS = [
     "shipping": "Local Pickup or Shipping",
     "notes": "Neptune ATK kit with box: PMUP pump, optical sensors, float valve, orange tubing and power adapter. Includes 1 FMM module for the ATK.",
     "photos": [
-      "images/I15-1.jpg",
-      "images/I15-2.jpg"
+      "images/14-1.jpg",
+      "images/14-2.jpg"
     ],
     "split": true,
     "sold": false
   },
   {
-    "id": "I16",
+    "id": "I15",
     "name": "Neptune PMK PAR Monitoring Kit (ASM + PAR Sensor + Rock Mount)",
     "category": "Apex & Controllers",
     "qty": 1,
@@ -243,14 +243,14 @@ window.REEF_ITEMS = [
     "shipping": "Local Pickup or Shipping",
     "notes": "Complete Neptune PMK: ASM module, PAR sensor and the rock mount, so you can set the sensor in different spots in the tank to check your lighting PAR.",
     "photos": [
-      "images/I16-1.jpg",
-      "images/I16-2.jpg"
+      "images/15-1.jpg",
+      "images/15-2.jpg"
     ],
     "split": true,
     "sold": false
   },
   {
-    "id": "I17",
+    "id": "I16",
     "name": "Neptune Salinity Module PM2",
     "category": "Apex & Controllers",
     "qty": 1,
@@ -260,12 +260,12 @@ window.REEF_ITEMS = [
     "shipping": "Local Pickup or Shipping",
     "notes": "Neptune PM2 salinity module for the Apex.",
     "photos": [
-      "images/I17-1.jpg"
+      "images/16-1.jpg"
     ],
     "sold": false
   },
   {
-    "id": "I18",
+    "id": "I17",
     "name": "Neptune Fluid Monitoring Module (FMM)",
     "category": "Apex & Controllers",
     "qty": 1,
@@ -275,12 +275,12 @@ window.REEF_ITEMS = [
     "shipping": "Local Pickup or Shipping",
     "notes": "One standalone Neptune FMM module. No LDK leak probes.",
     "photos": [
-      "images/I18-1.jpg"
+      "images/17-1.jpg"
     ],
     "sold": false
   },
   {
-    "id": "I19",
+    "id": "I18",
     "name": "Neptune Breakout Box (BOB)",
     "category": "Apex & Controllers",
     "qty": 1,
@@ -289,12 +289,12 @@ window.REEF_ITEMS = [
     "shipping": "Local Pickup or Shipping",
     "notes": "Neptune Breakout Box with attached cable. Intended to bundle with the Apex Pro base unit.",
     "photos": [
-      "images/I19-1.jpg"
+      "images/18-1.jpg"
     ],
     "sold": false
   },
   {
-    "id": "I20",
+    "id": "I19",
     "name": "Neptune Probe Set: Temp, Salinity, Lab Grade pH & ORP",
     "category": "Apex & Controllers",
     "qty": 4,
@@ -303,12 +303,12 @@ window.REEF_ITEMS = [
     "shipping": "Local Pickup or Shipping",
     "notes": "Neptune probes on the holder: Temp, Salinity, Double-Junction Lab Grade pH and ORP. Temp probe is good. pH, ORP and salinity probes were stored dry for about 4 months, so they're sold as-is / as a bonus.",
     "photos": [
-      "images/I20-1.jpg"
+      "images/19-1.jpg"
     ],
     "sold": false
   },
   {
-    "id": "I21",
+    "id": "I20",
     "name": "Aquatop 500W Titanium Heater with External Controller (150 gal)",
     "category": "Consumables & Misc",
     "qty": 1,
@@ -317,12 +317,12 @@ window.REEF_ITEMS = [
     "shipping": "Local Pickup or Shipping",
     "notes": "Aquatop 500W titanium heater with external controller, rated for 150 gallons. Brand new in box; controller included in the box.",
     "photos": [
-      "images/I21-1.jpg"
+      "images/20-1.jpg"
     ],
     "sold": false
   },
   {
-    "id": "I22",
+    "id": "I21",
     "name": "Red Sea Coral Pro Salt, 22 kg / 48.5 lb bucket (Full)",
     "category": "Consumables & Misc",
     "qty": 1,
@@ -331,12 +331,12 @@ window.REEF_ITEMS = [
     "shipping": "Local Only",
     "notes": "Full bucket of Red Sea Coral Pro salt (black bucket), about 50 lb. Lid on, a bit dusty. Local pickup only.",
     "photos": [
-      "images/I22-1.jpg"
+      "images/21-1.jpg"
     ],
     "sold": false
   },
   {
-    "id": "I23",
+    "id": "I22",
     "name": "Red Sea Salt Bucket, opened, ~18 lb left",
     "category": "Consumables & Misc",
     "qty": 1,
@@ -345,12 +345,12 @@ window.REEF_ITEMS = [
     "shipping": "Local Only",
     "notes": "Opened bucket of Red Sea salt (blue bucket), under half full with about 18 lb left. Local pickup only.",
     "photos": [
-      "images/I23-1.jpg"
+      "images/22-1.jpg"
     ],
     "sold": false
   },
   {
-    "id": "I24",
+    "id": "I23",
     "name": "Tropic Marin All-For-Reef Powder (1600 g tub)",
     "category": "Consumables & Misc",
     "qty": 1,
@@ -360,12 +360,12 @@ window.REEF_ITEMS = [
     "shipping": "Local Only",
     "notes": "Full 1600 g tub of Tropic Marin All-For-Reef powder, bought April 2026. Local pickup only.",
     "photos": [
-      "images/I24-1.jpg"
+      "images/23-1.jpg"
     ],
     "sold": false
   },
   {
-    "id": "I25",
+    "id": "I24",
     "name": "D-D RowaPhos Phosphate Remover (1000 ml, Sealed)",
     "category": "Consumables & Misc",
     "qty": 1,
@@ -375,12 +375,12 @@ window.REEF_ITEMS = [
     "shipping": "Local Only",
     "notes": "D-D RowaPhos phosphate remover, 1000 ml, still sealed. Local pickup only.",
     "photos": [
-      "images/I25-1.jpg"
+      "images/24-1.jpg"
     ],
     "sold": false
   },
   {
-    "id": "I26",
+    "id": "I25",
     "name": "Neptune ADM Display Module (Silver, Orange LCD)",
     "category": "Apex & Controllers",
     "qty": 1,
@@ -393,7 +393,7 @@ window.REEF_ITEMS = [
     "sold": false
   },
   {
-    "id": "I27",
+    "id": "I26",
     "name": "Maxspect Gyre XF350 Cloud Edition, Double Package (2 × 5280 GPH)",
     "category": "Pumps & Flow",
     "qty": 1,
@@ -403,9 +403,9 @@ window.REEF_ITEMS = [
     "shipping": "Local Pickup or Shipping",
     "notes": "Maxspect Gyre XF350 Cloud Edition double package: two 5280 GPH gyre pumps, plus the Cloud controller, power supply, box and accessories (shown). Bought April 2026, so only about 4 months of use. Disclosure: the two exterior dry-side magnets (GP-350-DSMAG) are currently missing.",
     "photos": [
-      "images/I27-1.jpg",
-      "images/I27-2.jpg",
-      "images/I27-3.jpg"
+      "images/26-1.jpg",
+      "images/26-2.jpg",
+      "images/26-3.jpg"
     ],
     "sold": false
   }

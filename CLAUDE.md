@@ -222,13 +222,14 @@ One setting per filament, "How fast do you go through it?" (`need()` in the page
 
 ## reef/ page (added Dec 19, 2026)
 shawnzapps.com/reef/, a static catalog of Shawn's reef tank equipment for sale, shared by link in the local reef Facebook group. Not linked from the home page on purpose; don't add a link unless Shawn asks. Came from his zip `shawnzapps-reef.zip`.
-- `reef/index.html` the page, CSS and JS inline, no database. `reef/items.js` the items (`window.REEF_ITEMS`). `reef/images/` photos named by item id.
+- `reef/index.html` the page, CSS and JS inline, no database. `reef/items.js` the items (`window.REEF_ITEMS`). `reef/images/` photos named by item number.
 - Mark an item sold: set `"sold": true` on it in `items.js`. The card dims, moves to the bottom, and leaves the count and asking total. Prices and notes are edited there too.
-- Every card shows an item number taken from its id (`I11` is #11, there is no #5 or #8; #5, the reagents, was bundled into #4, the Trident, at $399 on Dec 19, 2026; the two Energy Bars are #3 and #28, $199 each, and each note mentions the other, so edit that when one sells). Shawn refers to items by it. It is searchable and goes in the copied message, so never renumber.
-- Split photos (Shawn, Dec 19, 2026: some items, not all): `"split": true` on an item shows its first two photos side by side on the card. On now: #4, #7, #10, #13, #15, #16, Claude's picks.
+- Every card shows an item number taken from its id (`I09` is #9). Renumbered 1 to 26 in page order on Dec 19, 2026 at Shawn's request, before he posted the page. Shawn refers to items by number, and it is searchable and in the buyer's message, so once the page is shared don't renumber; give a new item the next number. Photos are `images/<number>-<n>.jpg`.
+- The Trident (#5) includes the reagents at $399. The two Energy Bars are #3 and #4, $199 each, and each note mentions the other, so edit that when one sells.
+- Split photos (Shawn, Dec 19, 2026: some items, not all): `"split": true` on an item shows its first two photos side by side on the card. On now: #5, #7, #9, #12, #14, #15, Claude's picks.
 - Two buttons per item (Shawn, Dec 19, 2026), "I'm Interested" and "Ask a Question", each with its own message (`message()` in the page). A sold item has one, "Ask About Similar Gear". They open `m.me/shawn.anderson.984` (Shawn's personal profile, his choice) with the message in `?text=`. Meta documents `text` only for Pages, so the buttons also copy the message as a backup.
 - Changed from the zip: em dashes removed, the Facebook share image uses a full address, and the Apex Pro (I02) lost its first photo because it showed the back of the Trident.
-- Maxspect Gyre (I27): missing two dry-side magnets. Shawn has not decided between ordering replacements and lowering the price about $60.
+- Maxspect Gyre (#26): missing two dry-side magnets. Shawn has not decided between ordering replacements and lowering the price about $60.
 
 ## listingassistant/ (moved Oct 25, 2026)
 Listing Assistant moved into AHG Tools: ahgtools.com/listing-assistant/ (repo `shawn3401/ahgtools`, cloned at `~/Code/AHGTools`, whose CLAUDE.md now has all of its notes). Its data and files moved to the AHG Tools Supabase project the same day, and its Edge Function source lives there now. `listingassistant/index.html` here only forwards, keeping the query string and hash. `supabase/listingassistant/*.sql` stays as the history of how the tables were built. The originals in this project (the `listing_` tables, the `listing-files` bucket, and the `listing-*` functions) are left in place until Shawn agrees to delete them; nothing reads them anymore.
