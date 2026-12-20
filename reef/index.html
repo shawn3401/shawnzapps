@@ -73,13 +73,15 @@
   .tag.ship{background:#eff6ff;color:#1d4ed8;border-color:#dbeafe}
   .notes{margin:0;font-size:.92rem;color:#334155}
   .caption{font-size:.84rem;color:var(--amber);font-weight:600}
-  .actions{margin-top:auto;padding-top:6px}
-  .btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:11px 14px;background:var(--teal);color:#fff;font-weight:700;font-size:.96rem;cursor:pointer}
+  .actions{margin-top:auto;padding-top:6px;display:flex;gap:8px}
+  .btn{display:block;width:100%;text-align:center;text-decoration:none;border:2px solid var(--teal);border-radius:10px;padding:10px 6px;background:var(--teal);color:#fff;font-weight:700;font-size:.96rem;cursor:pointer}
   .btn:hover{background:var(--teal-dark)}
+  .btn.ask{background:#fff;color:var(--teal-dark)}
+  .btn.ask:hover{background:var(--teal-soft)}
   .btn:active{transform:scale(.99)}
   .card.sold{opacity:.62;filter:grayscale(.55)}
   .card.sold .photo::after{content:"SOLD";pointer-events:none;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.45);color:#fff;font-size:2.2rem;font-weight:900;letter-spacing:.15em}
-  .card.sold .btn{background:var(--sold)}
+  .card.sold .btn{background:var(--sold);border-color:var(--sold);color:#fff}
   .empty{text-align:center;color:var(--slate);padding:40px 10px}
   footer{padding:22px 18px 34px;text-align:center;color:var(--slate);font-size:.88rem}
   /* Lightbox */
@@ -174,9 +176,20 @@
   function num(it) { return "#" + String(it.id).replace(/^I0*/, ""); }
 
   // Opens a chat with Shawn. Facebook only promises the filled-in text for
-  // Pages, so inquire() also copies the message as a backup.
+  // Pages, so copyMessage() also copies the message as a backup.
   var MESSENGER = "https://m.me/shawn.anderson.984";
-  function message(it) { return "Hi Shawn, is item " + num(it) + ", " + it.name + " (" + money(it.price) + "), still available?"; }
+  // kind: "buy" (I'm Interested), "ask" (Ask a Question), "sold" (similar gear).
+  function message(it, kind) {
+    var what = num(it) + ", " + it.name;
+    if (kind === "sold") return "Hi Shawn! I saw that " + what + " already sold. Do you have anything similar?";
+    if (kind === "ask") return "Hi Shawn! I have a question about " + what + " (" + money(it.price) + "): ";
+    return "Hi Shawn! I'm interested in " + what + ", listed at " + money(it.price) + ". Is it still available? If so, I'd like to set up " +
+      (it.shipping === "Local Only" ? "a time to pick it up." : "pickup or shipping.");
+  }
+  function msgBtn(it, kind, label) {
+    return '<a class="btn' + (kind === "ask" ? ' ask' : '') + '" target="_blank" rel="noopener" href="' + esc(MESSENGER + "?text=" + encodeURIComponent(message(it, kind))) +
+      '" data-msg="' + esc(it.id) + '" data-kind="' + kind + '">' + label + '</a>';
+  }
 
   function card(it) {
     var el = document.createElement("article");
@@ -211,7 +224,7 @@
         '<div class="tags"><span class="tag">' + esc(it.condition) + '</span>' + shipHtml + qtyHtml + '</div>' +
         (it.caption ? '<div class="caption">' + esc(it.caption) + '</div>' : '') +
         '<p class="notes">' + esc(it.notes) + '</p>' +
-        '<div class="actions"><a class="btn" target="_blank" rel="noopener" href="' + esc(MESSENGER + "?text=" + encodeURIComponent(message(it))) + '" data-inquire="' + esc(it.id) + '">' + (it.sold ? "Sold, ask about similar gear" : "Message Shawn") + '</a></div>' +
+        '<div class="actions">' + (it.sold ? msgBtn(it, "sold", "Ask About Similar Gear") : msgBtn(it, "buy", "I'm Interested") + msgBtn(it, "ask", "Ask a Question")) + '</div>' +
       '</div>';
     return el;
   }
@@ -247,7 +260,7 @@
 
   function findItem(id) { for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return ITEMS[i]; return null; }
 
-  // ---- Clipboard / inquire ----
+  // ---- Clipboard / messages ----
   var toastEl = document.getElementById("toast"), toastTimer;
   function toast(msg) {
     toastEl.textContent = msg; toastEl.classList.add("show");
@@ -265,9 +278,9 @@
     return ok;
   }
   // The link itself opens Messenger; this only copies the message.
-  function inquire(it) {
-    var msg = message(it);
-    var done = function () { toast("Opening Messenger. If the message box is empty, just paste."); };
+  function copyMessage(it, kind) {
+    var msg = message(it, kind);
+    var done = function () { toast("Opening Messenger. If the message box is empty, just paste" + (kind === "ask" ? ", then add your question." : ".")); };
     var fail = function () { if (fallbackCopy(msg)) done(); else toast("Opening Messenger. Mention item " + num(it) + "."); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(msg).then(done, fail);
     else fail();
@@ -303,10 +316,10 @@
     if (t && im.naturalWidth > im.naturalHeight) t.classList.add("wide");
   }, true);
   grid.addEventListener("click", function (e) {
-    var t = e.target.closest ? e.target.closest("[data-open],[data-inquire]") : null;
+    var t = e.target.closest ? e.target.closest("[data-open],[data-msg]") : null;
     if (!t) return;
     if (t.hasAttribute("data-open")) lbOpen(findItem(t.getAttribute("data-open")), Number(t.getAttribute("data-idx")) || 0);
-    else inquire(findItem(t.getAttribute("data-inquire")));
+    else copyMessage(findItem(t.getAttribute("data-msg")), t.getAttribute("data-kind"));
   });
   document.getElementById("lbClose").addEventListener("click", lbClose);
   lbPrev.addEventListener("click", function (e) { e.stopPropagation(); lbStep(-1); });

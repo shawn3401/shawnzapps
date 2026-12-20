@@ -55,35 +55,23 @@ window.REEF_ITEMS = [
   },
   {
     "id": "I04",
-    "name": "Neptune Trident (Alk / Ca / Mg Analyzer)",
+    "name": "Neptune Trident (Alk / Ca / Mg Analyzer) with 4 months of reagents",
     "category": "Apex & Controllers",
     "qty": 1,
-    "price": 375,
+    "price": 399,
     "condition": "Used · Factory refurbished last year",
     "shipping": "Local Pickup or Shipping",
-    "notes": "Original Neptune Trident for alkalinity, calcium and magnesium testing. Factory refurbished last year and works great. 1LINK cable included. Bottles in the reagent drawers are mostly empty. Bundle with the 4-month reagent supply listed separately.",
+    "notes": "Original Neptune Trident for alkalinity, calcium and magnesium testing. Factory refurbished last year and works great. Includes about 4 months of unopened reagents (use by JUL/27) and the 1LINK cable. The bottles already in the Trident's drawer are mostly empty.",
     "photos": [
       "images/I04-1.jpg",
+      "images/I05-1.jpg",
       "images/I04-2.jpg",
       "images/I04-3.jpg",
       "images/I04-4.jpg",
-      "images/I04-5.jpg"
-    ],
-    "sold": false
-  },
-  {
-    "id": "I05",
-    "name": "Neptune Trident Reagents, 4-month supply",
-    "category": "Consumables & Misc",
-    "qty": 1,
-    "price": 65,
-    "condition": "Unopened · Use by JUL/27",
-    "shipping": "Local Pickup or Shipping",
-    "notes": "About 4 months of unopened Trident reagents, use by JUL/27. The loose bottles in one photo are mostly empty; the unopened supply is what's for sale. Great add-on to the Trident.",
-    "photos": [
-      "images/I05-1.jpg",
+      "images/I04-5.jpg",
       "images/I05-2.jpg"
     ],
+    "split": true,
     "sold": false
   },
   {
