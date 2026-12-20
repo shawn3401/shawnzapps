@@ -38,19 +38,32 @@ window.REEF_ITEMS = [
   },
   {
     "id": "I03",
-    "name": "Neptune Energy Bar 832 (EB832), 2 units",
+    "name": "Neptune Energy Bar 832 (EB832)",
     "category": "Apex & Controllers",
-    "qty": 2,
-    "price": 390,
-    "retail": 650,
-    "condition": "Used · Both confirmed working",
+    "qty": 1,
+    "price": 199,
+    "retail": 325,
+    "condition": "Used · Confirmed working",
     "shipping": "Local Pickup or Shipping",
-    "notes": "Two Neptune EB832 Energy Bars, both confirmed working. Minor scuff/pen mark on the case. Price is for both units.",
+    "notes": "One Neptune EB832 Energy Bar, confirmed working. Minor scuff on the case. A second one is available (#28).",
     "photos": [
-      "images/I03-1.jpg",
-      "images/I03-2.jpg"
+      "images/I03-1.jpg"
     ],
-    "split": true,
+    "sold": false
+  },
+  {
+    "id": "I28",
+    "name": "Neptune Energy Bar 832 (EB832)",
+    "category": "Apex & Controllers",
+    "qty": 1,
+    "price": 199,
+    "retail": 325,
+    "condition": "Used · Confirmed working",
+    "shipping": "Local Pickup or Shipping",
+    "notes": "One Neptune EB832 Energy Bar, confirmed working. Small pen mark on the top corner of the case. A second one is available (#3).",
+    "photos": [
+      "images/I28-1.jpg"
+    ],
     "sold": false
   },
   {
