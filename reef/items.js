@@ -249,7 +249,7 @@ window.REEF_ITEMS = [
     "retail": 144,
     "condition": "Used",
     "shipping": "Local Pickup or Shipping",
-    "notes": "Neptune PM2 salinity module for the Apex. Shown in the group photo of the Neptune modules.",
+    "notes": "Neptune PM2 salinity module for the Apex.",
     "photos": [
       "images/I17-1.jpg"
     ],
@@ -264,7 +264,7 @@ window.REEF_ITEMS = [
     "retail": 168,
     "condition": "Used",
     "shipping": "Local Pickup or Shipping",
-    "notes": "One standalone Neptune FMM module. No LDK leak probes. The group photo shows two FMMs; this listing is for one, and the other goes with the ATK kit.",
+    "notes": "One standalone Neptune FMM module. No LDK leak probes.",
     "photos": [
       "images/I18-1.jpg"
     ],
