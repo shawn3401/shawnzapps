@@ -186,9 +186,10 @@ window.REEF_ITEMS = [
     "retail": 180,
     "condition": "Used · Works great (cord tip damaged)",
     "shipping": "Local Pickup or Shipping",
-    "notes": "Neptune GRO refugium light with gooseneck mount. Works great and was used for years. Disclosure: the plastic tip is busted off the power cord. Priced accordingly.",
+    "notes": "Neptune GRO refugium light with gooseneck mount. Works great and was used for years. Disclosure: the plastic tip is busted off the power cord (see second photo). Priced accordingly.",
     "photos": [
-      "images/I13-1.jpg"
+      "images/I13-1.jpg",
+      "images/I13-2.jpg"
     ],
     "sold": false
   },
