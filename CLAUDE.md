@@ -7,6 +7,7 @@ shawnzapps.com, the home for Shawn Anderson's apps. Plain HTML on GitHub Pages (
 - `dough/` Dough, the dough calculator. See "dough/ app" below.
 - `yourturn/` Your Turn, the restaurant picker. See "yourturn/ app" below.
 - `filamentinventory/` Filament, Shawn's 3D printer filament counts and reorder list. See "filamentinventory/ app" below.
+- `reef/` Shawn's reef tank equipment sale page. See "reef/ page" below.
 - `listingassistant/` forwards to ahgtools.com/listing-assistant/ (moved Oct 25, 2026).
 - `supabase/<app>/` each app's database scripts and Edge Function source. Published by Pages too, which is fine, nothing secret is in them.
 
@@ -218,6 +219,14 @@ One setting per filament, "How fast do you go through it?" (`need()` in the page
 - Canceling (Shawn, Nov 20, 2026: abort a count or an order midstream and get back to the normal home screen): Cancel on a running count deletes that `filament_counts` row, so the checks no longer count and Count shows "Ready to count?" again; numbers changed during the count stay, since they match the shelf. Cancel order sets every `on_order` back to 0 (logged as unordered) and returns to Count.
 - Filaments: add, edit (name, material, type, code, order, swatch, speed), retire and bring back.
 - The spreadsheet's "Cart Spool" and "Cart Refill" columns are ignored on purpose (Shawn has spare empty spools). No Bambu store links.
+
+## reef/ page (added Dec 19, 2026)
+shawnzapps.com/reef/, a static catalog of Shawn's reef tank equipment for sale, shared by link in the local reef Facebook group. Not linked from the home page on purpose; don't add a link unless Shawn asks. Came from his zip `shawnzapps-reef.zip`.
+- `reef/index.html` the page, CSS and JS inline, no database. `reef/items.js` the items (`window.REEF_ITEMS`). `reef/images/` photos named by item id.
+- Mark an item sold: set `"sold": true` on it in `items.js`. The card dims, moves to the bottom, and leaves the count and asking total. Prices and notes are edited there too.
+- "Inquire on Facebook" only copies a message to paste into Messenger; nothing is sent.
+- Changed from the zip: em dashes removed, the Facebook share image uses a full address, and the Apex Pro (I02) lost its first photo because it showed the back of the Trident.
+- Maxspect Gyre (I27): missing two dry-side magnets. Shawn has not decided between ordering replacements and lowering the price about $60.
 
 ## listingassistant/ (moved Oct 25, 2026)
 Listing Assistant moved into AHG Tools: ahgtools.com/listing-assistant/ (repo `shawn3401/ahgtools`, cloned at `~/Code/AHGTools`, whose CLAUDE.md now has all of its notes). Its data and files moved to the AHG Tools Supabase project the same day, and its Edge Function source lives there now. `listingassistant/index.html` here only forwards, keeping the query string and hash. `supabase/listingassistant/*.sql` stays as the history of how the tables were built. The originals in this project (the `listing_` tables, the `listing-files` bucket, and the `listing-*` functions) are left in place until Shawn agrees to delete them; nothing reads them anymore.
