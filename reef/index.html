@@ -343,5 +343,25 @@
   render();
 })();
 </script>
+<script>
+// Visit counter: daily totals only, nothing that identifies a person.
+// Skips Shawn's browsers (marked by opening /reef/stats/) and repeat loads within 30 minutes.
+(function () {
+  try {
+    if (!/(^|\.)shawnzapps\.com$/.test(location.hostname)) return;
+    if (navigator.webdriver || localStorage.getItem("reef-owner")) return;
+    var last = Number(localStorage.getItem("reef-last")) || 0, now = Date.now();
+    localStorage.setItem("reef-last", String(now));
+    if (now - last < 30 * 60 * 1000) return;
+    var from = /[?&]fbclid=/.test(location.search) || /(^|\.)(facebook|messenger|fb)\.(com|me)$/.test(document.referrer ? new URL(document.referrer).hostname : "") ||
+      /FBAN|FBAV/.test(navigator.userAgent) ? "facebook" : (document.referrer ? "other" : "direct");
+    fetch("https://yjurglvfzlboblestfdz.supabase.co/rest/v1/rpc/reef_hit", {
+      method: "POST", keepalive: true,
+      headers: { apikey: "sb_publishable_oGRMRv_8B4_ngkwpe10y5A_S91dOcfe", "Content-Type": "application/json" },
+      body: JSON.stringify({ p_source: from, p_new: !last })
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

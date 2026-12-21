@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Reef sale visits</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f4f7f8;color:#0f172a;line-height:1.45}
+  .wrap{max-width:640px;margin:0 auto;padding:24px 16px 40px}
+  h1{font-size:1.4rem;margin:0 0 14px;color:#0b2a3a}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+  .tile,table{background:#fff;border:1px solid #e2e8f0;border-radius:12px}
+  .tile{padding:12px}
+  .tile b{display:block;font-size:1.6rem;color:#0b5a54;line-height:1.2}
+  .tile span,.note{color:#475569;font-size:.86rem}
+  table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden}
+  th,td{padding:9px 12px;text-align:right;border-bottom:1px solid #e2e8f0;font-size:.94rem}
+  th:first-child,td:first-child{text-align:left}
+  tr:last-child td{border-bottom:0}
+  th{color:#475569;font-size:.8rem}
+  td:first-child{white-space:nowrap}
+  @media (max-width:480px){th,td{padding:9px 5px;font-size:.84rem} th{font-size:.72rem} th:first-child,td:first-child{padding-left:10px} th:last-child,td:last-child{padding-right:10px}}
+  a{color:#0f766e}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Reef sale visits</h1>
+  <div id="out">Loading...</div>
+  <p class="note">"New" means a browser that hasn't opened the page before. Reloads within 30 minutes count once. This browser is now marked as yours, so its visits aren't counted.</p>
+  <p class="note"><a href="/reef/">Open the sale page</a></p>
+</div>
+<script>
+(function () {
+  try { localStorage.setItem("reef-owner", "1"); } catch (e) {}
+  var out = document.getElementById("out");
+  fetch("https://yjurglvfzlboblestfdz.supabase.co/rest/v1/rpc/reef_stats", {
+    method: "POST", headers: { apikey: "sb_publishable_oGRMRv_8B4_ngkwpe10y5A_S91dOcfe", "Content-Type": "application/json" }, body: "{}"
+  }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (rows) {
+    var days = {}, order = [], all = { v: 0, n: 0 };
+    rows.forEach(function (r) {
+      if (!days[r.day]) { days[r.day] = { v: 0, n: 0, facebook: 0, direct: 0, other: 0 }; order.push(r.day); }
+      var d = days[r.day]; d.v += r.visits; d.n += r.new_visitors; d[r.source] += r.visits; all.v += r.visits; all.n += r.new_visitors;
+    });
+    var today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Boise" });
+    var tile = function (n, t) { return '<div class="tile"><b>' + n + '</b><span>' + t + '</span></div>'; };
+    var name = function (d) { return new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }); };
+    out.innerHTML = '<div class="tiles">' + tile(days[today] ? days[today].v : 0, "visits today") + tile(all.v, "visits in all") + tile(all.n, "new visitors") + '</div>' +
+      (order.length ? '<table><tr><th>Day</th><th>Visits</th><th>New</th><th>Facebook</th><th>Direct</th><th>Other</th></tr>' + order.map(function (d) {
+        var x = days[d]; return '<tr><td>' + [name(d), x.v, x.n, x.facebook, x.direct, x.other].join('</td><td>') + '</td></tr>';
+      }).join("") + '</table>' : '<p>No visits yet.</p>');
+  }).catch(function () { out.textContent = "Couldn't load the numbers. Try again in a minute."; });
+})();
+</script>
+</body>
+</html>
