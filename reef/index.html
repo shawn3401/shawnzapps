@@ -79,6 +79,8 @@
   .btn.ask{background:#fff;color:var(--teal-dark)}
   .btn.ask:hover{background:var(--teal-soft)}
   .btn:active{transform:scale(.99)}
+  .ebayLink{display:block;text-align:center;font-size:.9rem;font-weight:600;color:#1d4ed8;text-decoration:none;padding:2px 0}
+  .ebayLink:hover{text-decoration:underline}
   .card.sold{opacity:.62;filter:grayscale(.55)}
   .card.sold .photo::after{content:"SOLD";pointer-events:none;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.45);color:#fff;font-size:2.2rem;font-weight:900;letter-spacing:.15em}
   .card.sold .btn{background:var(--sold);border-color:var(--sold);color:#fff}
@@ -225,6 +227,7 @@
         (it.caption ? '<div class="caption">' + esc(it.caption) + '</div>' : '') +
         '<p class="notes">' + esc(it.notes) + '</p>' +
         '<div class="actions">' + (it.sold ? msgBtn(it, "sold", "Ask About Similar Gear") : msgBtn(it, "buy", "I'm Interested") + msgBtn(it, "ask", "Ask a Question")) + '</div>' +
+        (!it.sold && it.ebay ? '<a class="ebayLink" target="_blank" rel="noopener" href="' + esc(it.ebay) + '">Buy on eBay &#8599;</a>' : '') +
       '</div>';
     return el;
   }

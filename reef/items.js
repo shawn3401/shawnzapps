@@ -2,6 +2,7 @@
 // To mark an item sold, change its "sold": false to "sold": true.
 // "price" is the asking price for the whole listing (for the quantity shown).
 // "split": true shows the first two photos side by side on the card.
+// "ebay": optional eBay listing URL; available items with it show a "Buy on eBay" link.
 window.REEF_ITEMS = [
   {
     "id": "I01",
@@ -18,7 +19,8 @@ window.REEF_ITEMS = [
       "images/01-2.jpg",
       "images/01-3.jpg"
     ],
-    "sold": false
+    "sold": false,
+    "ebay": "https://www.ebay.com/itm/307354140998"
   },
   {
     "id": "I02",
@@ -34,7 +36,8 @@ window.REEF_ITEMS = [
       "images/02-1.jpg",
       "images/02-2.jpg"
     ],
-    "sold": false
+    "sold": false,
+    "ebay": "https://www.ebay.com/itm/307354142658"
   },
   {
     "id": "I03",
@@ -45,11 +48,11 @@ window.REEF_ITEMS = [
     "retail": 325,
     "condition": "Used · Confirmed working",
     "shipping": "Local Pickup or Shipping",
-    "notes": "One Neptune EB832 Energy Bar, confirmed working. Minor scuff on the case. A second one is available (#4).",
+    "notes": "One Neptune EB832 Energy Bar, confirmed working. Minor scuff on the case.",
     "photos": [
       "images/03-1.jpg"
     ],
-    "sold": false
+    "sold": true
   },
   {
     "id": "I04",
@@ -60,11 +63,11 @@ window.REEF_ITEMS = [
     "retail": 325,
     "condition": "Used · Confirmed working",
     "shipping": "Local Pickup or Shipping",
-    "notes": "One Neptune EB832 Energy Bar, confirmed working. Small pen mark on the top corner of the case. A second one is available (#3).",
+    "notes": "One Neptune EB832 Energy Bar, confirmed working. Small pen mark on the top corner of the case.",
     "photos": [
       "images/04-1.jpg"
     ],
-    "sold": false
+    "sold": true
   },
   {
     "id": "I05",
@@ -85,7 +88,7 @@ window.REEF_ITEMS = [
       "images/05-7.jpg"
     ],
     "split": true,
-    "sold": false
+    "sold": true
   },
   {
     "id": "I06",
@@ -100,7 +103,7 @@ window.REEF_ITEMS = [
     "photos": [
       "images/06-1.jpg"
     ],
-    "sold": false
+    "sold": true
   },
   {
     "id": "I07",
@@ -117,7 +120,7 @@ window.REEF_ITEMS = [
       "images/07-2.jpg"
     ],
     "split": true,
-    "sold": false
+    "sold": true
   },
   {
     "id": "I08",
@@ -132,7 +135,7 @@ window.REEF_ITEMS = [
     "photos": [
       "images/08-1.jpg"
     ],
-    "sold": false
+    "sold": true
   },
   {
     "id": "I09",
@@ -149,7 +152,8 @@ window.REEF_ITEMS = [
       "images/09-2.jpg"
     ],
     "split": true,
-    "sold": false
+    "sold": false,
+    "ebay": "https://www.ebay.com/itm/307354147839"
   },
   {
     "id": "I10",
@@ -164,7 +168,7 @@ window.REEF_ITEMS = [
     "photos": [
       "images/10-1.jpg"
     ],
-    "sold": false
+    "sold": true
   },
   {
     "id": "I11",
@@ -180,7 +184,7 @@ window.REEF_ITEMS = [
       "images/11-1.jpg",
       "images/11-2.jpg"
     ],
-    "sold": false
+    "sold": true
   },
   {
     "id": "I12",
@@ -197,7 +201,8 @@ window.REEF_ITEMS = [
       "images/12-2.jpg"
     ],
     "split": true,
-    "sold": false
+    "sold": false,
+    "ebay": "https://www.ebay.com/itm/307354149707"
   },
   {
     "id": "I13",
@@ -213,7 +218,8 @@ window.REEF_ITEMS = [
       "images/13-1.jpg",
       "images/13-2.jpg"
     ],
-    "sold": false
+    "sold": false,
+    "ebay": "https://www.ebay.com/itm/307354150160"
   },
   {
     "id": "I14",
@@ -230,7 +236,7 @@ window.REEF_ITEMS = [
       "images/14-2.jpg"
     ],
     "split": true,
-    "sold": false
+    "sold": true
   },
   {
     "id": "I15",
@@ -247,7 +253,7 @@ window.REEF_ITEMS = [
       "images/15-2.jpg"
     ],
     "split": true,
-    "sold": false
+    "sold": true
   },
   {
     "id": "I16",
@@ -262,7 +268,8 @@ window.REEF_ITEMS = [
     "photos": [
       "images/16-1.jpg"
     ],
-    "sold": false
+    "sold": false,
+    "ebay": "https://www.ebay.com/itm/307354155618"
   },
   {
     "id": "I17",
@@ -277,7 +284,8 @@ window.REEF_ITEMS = [
     "photos": [
       "images/17-1.jpg"
     ],
-    "sold": false
+    "sold": false,
+    "ebay": "https://www.ebay.com/itm/307354156132"
   },
   {
     "id": "I18",
@@ -291,7 +299,8 @@ window.REEF_ITEMS = [
     "photos": [
       "images/18-1.jpg"
     ],
-    "sold": false
+    "sold": false,
+    "ebay": "https://www.ebay.com/itm/307354156610"
   },
   {
     "id": "I19",
@@ -305,7 +314,7 @@ window.REEF_ITEMS = [
     "photos": [
       "images/19-1.jpg"
     ],
-    "sold": false
+    "sold": true
   },
   {
     "id": "I20",
@@ -319,7 +328,7 @@ window.REEF_ITEMS = [
     "photos": [
       "images/20-1.jpg"
     ],
-    "sold": false
+    "sold": true
   },
   {
     "id": "I21",
@@ -357,12 +366,13 @@ window.REEF_ITEMS = [
     "price": 55,
     "retail": 75,
     "condition": "Full · Like new",
-    "shipping": "Local Only",
-    "notes": "Full 1600 g tub of Tropic Marin All-For-Reef powder, bought April 2026. Local pickup only.",
+    "shipping": "Local Pickup or Shipping",
+    "notes": "Full 1600 g tub of Tropic Marin All-For-Reef powder, bought April 2026. Local pickup in Idaho Falls, or order it shipped on eBay.",
     "photos": [
       "images/23-1.jpg"
     ],
-    "sold": false
+    "sold": false,
+    "ebay": "https://www.ebay.com/itm/307359575528"
   },
   {
     "id": "I24",
@@ -372,12 +382,13 @@ window.REEF_ITEMS = [
     "price": 40,
     "retail": 55,
     "condition": "New · Sealed",
-    "shipping": "Local Only",
-    "notes": "D-D RowaPhos phosphate remover, 1000 ml, still sealed. Local pickup only.",
+    "shipping": "Local Pickup or Shipping",
+    "notes": "D-D RowaPhos phosphate remover, 1000 ml, still sealed. Local pickup in Idaho Falls, or order it shipped on eBay.",
     "photos": [
       "images/24-1.jpg"
     ],
-    "sold": false
+    "sold": false,
+    "ebay": "https://www.ebay.com/itm/307359577017"
   },
   {
     "id": "I25",
@@ -390,23 +401,25 @@ window.REEF_ITEMS = [
     "shipping": "Local Pickup or Shipping",
     "notes": "Neptune ADM display module for the Apex, silver with orange LCD, confirmed working. No photo yet; happy to send one on request.",
     "photos": [],
-    "sold": false
+    "sold": false,
+    "ebay": "https://www.ebay.com/itm/307354538894"
   },
   {
     "id": "I26",
     "name": "Maxspect Gyre XF350 Cloud Edition, Double Package (2 × 5280 GPH)",
     "category": "Pumps & Flow",
     "qty": 1,
-    "price": 425,
+    "price": 289,
     "retail": 610,
-    "condition": "Used ~4 months · Missing 2 dry-side magnets",
+    "condition": "Used ~4 months · Complete, both dry-side magnets included",
     "shipping": "Local Pickup or Shipping",
-    "notes": "Maxspect Gyre XF350 Cloud Edition double package: two 5280 GPH gyre pumps, plus the Cloud controller, power supply, box and accessories (shown). Bought April 2026, so only about 4 months of use. Disclosure: the two exterior dry-side magnets (GP-350-DSMAG) are currently missing.",
+    "notes": "Maxspect Gyre XF350 Cloud Edition double package: two 5280 GPH gyre pumps, plus the Cloud controller, power supply, box and accessories (shown). Bought April 2026, so only about 4 months of use. Complete package: both exterior dry-side magnets are included.",
     "photos": [
       "images/26-1.jpg",
       "images/26-2.jpg",
       "images/26-3.jpg"
     ],
-    "sold": false
+    "sold": false,
+    "ebay": "https://www.ebay.com/itm/307354162489"
   }
 ];
